@@ -1,0 +1,61 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Pictures\1.JPG" />
+    <None Remove="Pictures\10.JPG" />
+    <None Remove="Pictures\2.JPG" />
+    <None Remove="Pictures\3.JPG" />
+    <None Remove="Pictures\4.JPG" />
+    <None Remove="Pictures\5.JPG" />
+    <None Remove="Pictures\6.JPG" />
+    <None Remove="Pictures\7.JPG" />
+    <None Remove="Pictures\8.JPG" />
+    <None Remove="Pictures\9.JPG" />
+    <None Remove="Pictures\icon.ico" />
+    <None Remove="Pictures\icon.jpg" />
+    <None Remove="Pictures\icon.png" />
+    <None Remove="Pictures\picture.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.11">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="8.0.11">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Pictures\1.JPG" />
+    <Resource Include="Pictures\10.JPG" />
+    <Resource Include="Pictures\2.JPG" />
+    <Resource Include="Pictures\3.JPG" />
+    <Resource Include="Pictures\4.JPG" />
+    <Resource Include="Pictures\5.JPG" />
+    <Resource Include="Pictures\6.JPG" />
+    <Resource Include="Pictures\7.JPG" />
+    <Resource Include="Pictures\8.JPG" />
+    <Resource Include="Pictures\9.JPG" />
+    <Resource Include="Pictures\icon.ico" />
+    <Resource Include="Pictures\icon.jpg" />
+    <Resource Include="Pictures\icon.png" />
+    <Resource Include="Pictures\picture.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="DB\" />
+  </ItemGroup>
+
+</Project>

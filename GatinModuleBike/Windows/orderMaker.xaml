@@ -1,0 +1,81 @@
+﻿<Window x:Class="GatinModuleBike.Windows.orderMaker"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:GatinModuleBike.Windows"
+        mc:Ignorable="d"
+        Title="orderMaker" Height="450" Width="300">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Margin" Value="0,10,0,3"/>
+            <Setter Property="Foreground" Value="#333333"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+        </Style>
+        <Style TargetType="DatePicker">
+            <Setter Property="Padding" Value="4,3"/>
+            <Setter Property="BorderBrush" Value="#CCCCCC"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Дата заказа *" Margin="0,0,0,3"/>
+                    <DatePicker x:Name="OrderDatePicker" SelectedDate="{Binding OrderDate}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Дата доставки *" Margin="0,0,0,3"/>
+                    <DatePicker x:Name="DeliveryDatePicker" SelectedDate="{Binding DeliveryDate}"/>
+                </StackPanel>
+            </Grid>
+
+            <TextBlock Text="Статус заказа *"/>
+            <ComboBox x:Name="StatusCombo" 
+                      DisplayMemberPath="Name" 
+                      SelectedValuePath="Id"
+                      SelectedValue="{Binding StatusId}"/>
+
+            <TextBlock Text="Пункт выдачи *"/>
+            <ComboBox x:Name="PickupPointCombo" 
+                      DisplayMemberPath="Адрес" 
+                      SelectedValuePath="Id"
+                      SelectedValue="{Binding PickupPointId}"/>
+
+            <TextBlock Text="Клиент (Пользователь)"/>
+            <ComboBox x:Name="UserCombo" 
+                      DisplayMemberPath="Name" 
+                      SelectedValuePath="Id"
+                      SelectedValue="{Binding UserId}"/>
+
+            <TextBlock Text="Код получения"/>
+            <TextBox x:Name="PickupCodeBox" Text="{Binding PickupCode}"/>
+        </StackPanel>
+
+        <!-- Кнопки действий -->
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button Content="Отмена" Width="100" Padding="0,6" Margin="0,0,10,0" IsCancel="True" Background="Transparent" BorderBrush="#CCCCCC"/>
+            <Button Content="Сохранить" Width="110" Padding="0,6" IsDefault="True" Click="Save_Click" Background="#0078D7" Foreground="White" BorderThickness="0"/>
+        </StackPanel>
+    </Grid>
+</Window>

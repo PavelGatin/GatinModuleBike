@@ -1,0 +1,232 @@
+﻿<Page x:Class="_323gatinModuleBike.Pages.main"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:_323gatinModuleBike.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="main">
+
+    <Page.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        <Style x:Key="ProductCardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="1.5"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="Padding" Value="8"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsBigDiscount, Mode=OneWay}" Value="True">
+                    <Setter Property="Background" Value="#483D8B"/>
+                </DataTrigger>
+
+                <DataTrigger Binding="{Binding IsNull, Mode=OneWay}" Value="True">
+                    <Setter Property="Background" Value="DarkGray"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Page.Resources>
+
+    <Grid x:Name="MainGrid" Background="White">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="40"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="200"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+
+
+
+        <DataGrid x:Name="ProductsGrid"
+                  Grid.Row="1"
+                  Grid.Column="1"
+          AutoGenerateColumns="False"
+          CanUserAddRows="False"
+          IsReadOnly="True"
+          HeadersVisibility="None"
+          GridLinesVisibility="None"
+          Background="Transparent"
+          BorderThickness="0"
+          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+
+                            <Setter Property="Foreground" Value="Black"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.CellStyle>
+
+            <DataGrid.Columns>
+                <DataGridTemplateColumn Width="*">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource ProductCardBorderStyle}" BorderBrush="Black" BorderThickness="1.5" Margin="5" Padding="8">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="160"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="140"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- 1. Блок Фото (PhotoLink) -->
+                                    <Border Grid.Column="0" BorderBrush="Black" BorderThickness="1" Margin="0,0,8,0" Height="130">
+                                        <Image Stretch="Uniform" Margin="4" Source="{Binding PhotoPath, Mode=OneWay, FallbackValue=/Pictures/picture.png}"/>
+                                    </Border>
+
+                                    <!-- 2. Блок Описания -->
+                                    <Border Grid.Column="1" BorderBrush="Black" BorderThickness="1" Padding="8,5">
+                                        <StackPanel VerticalAlignment="Center">
+                                            <!-- Категория | Наименование (замените .Name, если в Category поле называется иначе) -->
+                                            <TextBlock FontWeight="Bold" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,2">
+                                        <Run Text="{Binding Category.Name}"/>
+                                        <Run Text=" | "/>
+                                        <Run Text="{Binding Name}"/>
+                                            </TextBlock>
+
+                                            <TextBlock TextWrapping="Wrap">
+                                        <Run Text="Описание товара: "/>
+                                        <Run Text="{Binding Description}"/>
+                                            </TextBlock>
+
+                                            <!-- Обратите внимание на опечатку в модели: Manufacter -->
+                                            <TextBlock>
+                                        <Run Text="Производитель: "/>
+                                        <Run Text="{Binding Manufacter.Name}"/>
+                                            </TextBlock>
+
+                                            <TextBlock>
+                                        <Run Text="Поставщик: "/>
+                                        <Run Text="{Binding Supplier.Name}"/>
+                                            </TextBlock>
+
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock Text="Цена: "/>
+
+                                                <!-- 1. Обычная цена (показывается, только если скидки НЕТ) -->
+                                                <TextBlock Text="{Binding Price, StringFormat={}{0:N2} руб.}">
+                                                    <TextBlock.Style>
+                                                        <Style TargetType="TextBlock">
+                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding HasDiscount, Mode=OneWay}" Value="True">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </TextBlock.Style>
+                                                </TextBlock>
+
+                                                <!-- 2. Старая зачёркнутая красная цена + новая цена (показывается, если скидка ЕСТЬ) -->
+                                                <StackPanel Orientation="Horizontal" 
+                                                            Visibility="{Binding HasDiscount, Mode=OneWay, Converter={StaticResource BoolToVis}}">
+                                                    <TextBlock Text="{Binding Price, StringFormat={}{0:N2} руб.}" 
+                                                            Foreground="Red" 
+                                                            TextDecorations="Strikethrough" 
+                                                            Margin="0,0,6,0"/>
+                                                    <TextBlock Text="{Binding FinalPrice, Mode=OneWay, StringFormat={}{0:N2} руб.}" 
+                                                            FontWeight="Bold"/>
+                                                </StackPanel>
+                                            </StackPanel>
+
+
+                                            <TextBlock>
+                                        <Run Text="Единица измерения: "/>
+                                        <Run Text="{Binding Unit}"/>
+                                            </TextBlock>
+
+                                            <!-- Вычисляемое свойство из partial-класса -->
+                                            <TextBlock>
+                                        <Run Text="Количество на складе: "/>
+                                        <Run Text="{Binding TotalStock, Mode=OneWay}"/>
+                                            </TextBlock>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- 3. Блок Действующей скидки -->
+                                    <Border Grid.Column="2" BorderBrush="Black" BorderThickness="1" Margin="8,0,0,0">
+                                        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                            <TextBlock Text="Действующая" TextAlignment="Center"/>
+                                            <TextBlock Text="скидка" TextAlignment="Center"/>
+                                            <TextBlock Text="{Binding CurrentDiscount, Mode=OneWay, StringFormat={}{0}%}" 
+                                               FontWeight="Bold" FontSize="16" 
+                                               TextAlignment="Center" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBox 
+            x:Name="SearchingBox"
+            Margin="5"
+            Grid.Row="0"
+            Grid.Column="0"
+            TextWrapping="Wrap" 
+            Text=""
+            FontSize="12"/>
+
+        <StackPanel Grid.Row="1" Grid.Column="0">
+
+            <TextBlock Margin="5,5,5,0" TextWrapping="Wrap" Text="Сортировка"/>
+            <ComboBox x:Name="SortBox" Margin="2,5,2,0" SelectedIndex="0">
+                <ComboBoxItem Content="По умолчанию"/>
+                <ComboBoxItem Content="Цена: по возрастанию"/>
+                <ComboBoxItem Content="Цена: по убыванию"/>
+                <ComboBoxItem Content="Остаток: по возрастанию"/>
+                <ComboBoxItem Content="Остаток: по убыванию"/>
+                <ComboBoxItem Content="Скидка: по убыванию"/>
+                <ComboBoxItem Content="Скидка: по убыванию"/>
+            </ComboBox>
+
+            <TextBlock Margin="5,5,5,0" TextWrapping="Wrap" Text="Скидка"/>
+            <ComboBox x:Name="DiscountBox" Margin="2,5,2,0" SelectedIndex="0">
+                <ComboBoxItem Content="Все диапазоны"/>
+                <ComboBoxItem Content="0%"/>
+                <ComboBoxItem Content="0-11%"/>
+                <ComboBoxItem Content="12-18%"/>
+                <ComboBoxItem Content="19% и более"/>
+            </ComboBox>
+
+            <TextBlock Margin="5,5,5,0" TextWrapping="Wrap" Text="Категория"/>
+            <ComboBox x:Name="CategoryBox" DisplayMemberPath="Name" Margin="2,5,2,0"/>
+
+            <TextBlock Margin="5,5,5,0" TextWrapping="Wrap" Text="Производитель"/>
+            <ComboBox x:Name="ManufacterBox" DisplayMemberPath="Name" Margin="2,5,2,0"/>
+
+            <TextBlock Margin="5,5,5,0" TextWrapping="Wrap" Text="Поставщик"/>
+            <ComboBox x:Name="SupplierBox" DisplayMemberPath="Name" Margin="2,5,2,0"/>
+        </StackPanel>
+
+        <Button Content="Искать" FontSize="16" Grid.Column="0" Margin="5" Grid.Row="1" 
+        VerticalAlignment="Bottom" Click="SearchButton_Click"/>
+
+        <Button x:Name="UserButton"
+                Grid.Column="1" 
+                Grid.Row="0"
+                HorizontalAlignment="Right"
+                Width="40"
+                Height="40" Click="UserButton_Click">
+        </Button>
+        <Label Grid.Column="1" x:Name="Username" Content="Гость" HorizontalAlignment="Right" Margin="0,0,40,0" VerticalAlignment="Center"/>
+        <Button x:Name="OrdersButton" Grid.Column="1" Content="Заказы" Width="60" Margin="5" HorizontalAlignment="Left" Click="OrdersButton_Click"/>
+
+
+    </Grid>
+</Page>
