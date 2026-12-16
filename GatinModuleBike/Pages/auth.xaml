@@ -9,8 +9,9 @@
       Title="auth">
 
     <Grid Background="White">
-        <StackPanel Margin="30" VerticalAlignment="Center">
-
+        <StackPanel Margin="30" VerticalAlignment="Center" Width="400">
+            <Image Source="/Pictures/icon.png" Width="200" Margin="5"/>
+            <TextBlock Text="Магазин Велосипедов" TextAlignment="Center"/>
             <TextBlock Text="Логин" Margin="0,0,0,5"/>
             <TextBox x:Name="LoginBox" Height="30" Padding="5,0" VerticalContentAlignment="Center" Margin="0,0,0,15"/>
             <TextBlock Text="Пароль" Margin="0,0,0,5"/>

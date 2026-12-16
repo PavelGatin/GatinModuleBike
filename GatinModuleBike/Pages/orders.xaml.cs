@@ -23,11 +23,14 @@ namespace GatinModuleBike.Pages
     /// </summary>
     public partial class orders : Page
     {
+        private _323gatinUp02moduleBikeContext db;
         private bool isAvalibleToMaker = true;
-        public orders(bool isAvalibleToMaker)
+        private User currentUser;
+        public orders(User user, bool isAvalibleToMaker)
         {
             InitializeComponent();
-            var db = new _323gatinUp02moduleBikeContext();
+            db = new _323gatinUp02moduleBikeContext();
+            currentUser = user;
 
             var ordersList = db.Orders
                 .Include(p => p.User)
@@ -38,6 +41,18 @@ namespace GatinModuleBike.Pages
             this.isAvalibleToMaker = isAvalibleToMaker;
             AddButton.IsEnabled = isAvalibleToMaker;
             EditButton.IsEnabled = isAvalibleToMaker;
+
+            if (currentUser.RoleId == 2)
+            {
+                AddButton.Visibility = Visibility.Hidden;
+                EditButton.Visibility = Visibility.Hidden;
+            }
+            else if(currentUser.RoleId == 3)
+            {
+                AddButton.Visibility = Visibility.Visible;
+                EditButton.Visibility = Visibility.Visible;
+            }
+
         }
 
         private void BackButton_Click(object sender, RoutedEventArgs e)
@@ -47,7 +62,6 @@ namespace GatinModuleBike.Pages
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
         {
-            //создаем окно с добавлением
             var window = new orderMaker();
             if (window.ShowDialog() == true)
             {
@@ -55,7 +69,6 @@ namespace GatinModuleBike.Pages
                 db.Orders.Add(window.CurrentOrder);
                 db.SaveChanges();
 
-                // Здесь обновите ваш DataGrid
                 var ordersList = db.Orders
                 .Include(p => p.User)
                 .Include(p => p.PickupPoint)
@@ -81,6 +94,15 @@ namespace GatinModuleBike.Pages
                     using var db = new _323gatinUp02moduleBikeContext();
                     db.Orders.Update(window.CurrentOrder);
                     db.SaveChanges();
+                    var ordersList = db.Orders
+                    .Include(p => p.User)
+                    .Include(p => p.PickupPoint)
+                    .Include(o => o.Status)
+                    .ToList();
+                    OrdersGrid.ItemsSource = ordersList;
+                }
+                else
+                {
                     var ordersList = db.Orders
                     .Include(p => p.User)
                     .Include(p => p.PickupPoint)

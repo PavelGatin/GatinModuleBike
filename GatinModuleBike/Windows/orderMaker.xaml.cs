@@ -20,9 +20,10 @@ namespace GatinModuleBike.Windows
     /// </summary>
     public partial class orderMaker : Window
     {
+        private _323gatinUp02moduleBikeContext db;
+        private bool isEditing = false;
         public Order CurrentOrder { get; private set; }
 
-        // Если order == null — создание нового заказа, иначе — редактирование
         public orderMaker(Order? order = null)
         {
             InitializeComponent();
@@ -30,34 +31,23 @@ namespace GatinModuleBike.Windows
             if (order == null)
             {
                 Title = "Создание заказа";
+                DeleteButton.Visibility = Visibility.Hidden;
                 CurrentOrder = new Order
                 {
                     OrderDate = DateTime.Today,
                     DeliveryDate = DateTime.Today.AddDays(3),
-                    // Генерируем случайный трёхзначный код получения по умолчанию
                     PickupCode = new Random().Next(100, 1000)
                 };
             }
             else
             {
                 Title = "Редактирование заказа";
+                DeleteButton.Visibility = Visibility.Visible;
                 CurrentOrder = order;
             }
 
             DataContext = CurrentOrder;
-            LoadDictionaries();
-        }
-
-        private void LoadDictionaries()
-        {
-            // TODO: Загрузите справочники из вашей БД
-            /*
-            using var db = new YourDbContext();
-            StatusCombo.ItemsSource = db.StatusOrders.ToList();
-            PickupPointCombo.ItemsSource = db.PickupPoints.ToList();
-            UserCombo.ItemsSource = db.Users.ToList();
-            */
-            using var db = new _323gatinUp02moduleBikeContext();
+            db = new _323gatinUp02moduleBikeContext();
             StatusCombo.ItemsSource = db.StatusOrders.ToList();
             PickupPointCombo.ItemsSource = db.PickupPoints.ToList();
             UserCombo.ItemsSource = db.Users.ToList();
@@ -89,7 +79,55 @@ namespace GatinModuleBike.Windows
                 return;
             }
 
+
+
+            if (isEditing)
+            {
+                CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
+                CurrentOrder.DeliveryDate = DeliveryDatePicker.SelectedDate;
+                StatusOrder statOrd = (StatusOrder)StatusCombo.SelectedItem;
+                CurrentOrder.StatusId = statOrd.Id;
+                CurrentOrder.Status = statOrd;
+                PickupPoint pickupPoint = (PickupPoint)PickupPointCombo.SelectedItem;
+                CurrentOrder.PickupPointId = pickupPoint.Id;
+                CurrentOrder.PickupPoint = pickupPoint;
+                User user = (User)UserCombo.SelectedItem;
+                CurrentOrder.UserId = user.Id;
+                CurrentOrder.User = user;
+                CurrentOrder.PickupCode = Convert.ToDouble(PickupCodeBox.Text);
+            }
+            else
+            {
+                CurrentOrder.OrderDate = OrderDatePicker.SelectedDate;
+                CurrentOrder.DeliveryDate = DeliveryDatePicker.SelectedDate;
+                StatusOrder statOrd = (StatusOrder)StatusCombo.SelectedItem;
+                CurrentOrder.StatusId = statOrd.Id;
+                PickupPoint pickupPoint = (PickupPoint)PickupPointCombo.SelectedItem;
+                CurrentOrder.PickupPointId = pickupPoint.Id;
+                User user = (User)UserCombo.SelectedItem;
+                CurrentOrder.UserId = user.Id;
+                CurrentOrder.PickupCode = Convert.ToDouble(PickupCodeBox.Text);
+            }
+
             DialogResult = true;
+            Close();
+        }
+
+        private void DeleteButton_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBoxResult result = MessageBox.Show("Вы уверены, что хотите удалить заказ?", "Подтверждение", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (result == MessageBoxResult.Yes)
+            {
+                db.ChangeTracker.Clear();
+                db.Orders.Remove(CurrentOrder);
+                db.SaveChanges();
+                DialogResult = false;
+                Close();
+            }
+        }
+
+        private void CancelButton_Click(object sender, RoutedEventArgs e)
+        {
             Close();
         }
     }

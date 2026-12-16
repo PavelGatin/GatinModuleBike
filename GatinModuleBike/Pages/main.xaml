@@ -52,7 +52,7 @@
           GridLinesVisibility="None"
           Background="Transparent"
           BorderThickness="0"
-          ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+          ScrollViewer.HorizontalScrollBarVisibility="Disabled" SelectionChanged="ProductsGrid_SelectionChanged">
 
             <DataGrid.CellStyle>
                 <Style TargetType="DataGridCell">
@@ -175,17 +175,17 @@
 
         <TextBox 
             x:Name="SearchingBox"
-            Margin="5"
+            Margin="5,5,5,0"
             Grid.Row="0"
             Grid.Column="0"
             TextWrapping="Wrap" 
             Text=""
-            FontSize="12"/>
+            FontSize="12" Height="30" VerticalAlignment="Top" TextChanged="SearchingBox_TextChanged"/>
 
-        <StackPanel Grid.Row="1" Grid.Column="0">
+        <StackPanel Grid.Row="1" Grid.Column="0" Margin="5">
 
             <TextBlock Margin="5,5,5,0" TextWrapping="Wrap" Text="Сортировка"/>
-            <ComboBox x:Name="SortBox" Margin="2,5,2,0" SelectedIndex="0">
+            <ComboBox x:Name="SortBox" Margin="2,5,2,0" SelectedIndex="0" SelectionChanged="SortBox_SelectionChanged">
                 <ComboBoxItem Content="По умолчанию"/>
                 <ComboBoxItem Content="Цена: по возрастанию"/>
                 <ComboBoxItem Content="Цена: по убыванию"/>
@@ -196,36 +196,30 @@
             </ComboBox>
 
             <TextBlock Margin="5,5,5,0" TextWrapping="Wrap" Text="Скидка"/>
-            <ComboBox x:Name="DiscountBox" Margin="2,5,2,0" SelectedIndex="0">
+            <ComboBox x:Name="DiscountBox" Margin="2,5,2,0" SelectedIndex="0" SelectionChanged="DiscountBox_SelectionChanged">
                 <ComboBoxItem Content="Все диапазоны"/>
                 <ComboBoxItem Content="0%"/>
                 <ComboBoxItem Content="0-11%"/>
                 <ComboBoxItem Content="12-18%"/>
                 <ComboBoxItem Content="19% и более"/>
             </ComboBox>
-
-            <TextBlock Margin="5,5,5,0" TextWrapping="Wrap" Text="Категория"/>
-            <ComboBox x:Name="CategoryBox" DisplayMemberPath="Name" Margin="2,5,2,0"/>
-
-            <TextBlock Margin="5,5,5,0" TextWrapping="Wrap" Text="Производитель"/>
-            <ComboBox x:Name="ManufacterBox" DisplayMemberPath="Name" Margin="2,5,2,0"/>
-
-            <TextBlock Margin="5,5,5,0" TextWrapping="Wrap" Text="Поставщик"/>
-            <ComboBox x:Name="SupplierBox" DisplayMemberPath="Name" Margin="2,5,2,0"/>
         </StackPanel>
 
-        <Button Content="Искать" FontSize="16" Grid.Column="0" Margin="5" Grid.Row="1" 
-        VerticalAlignment="Bottom" Click="SearchButton_Click"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="0" Grid.Column="1">
+            <Label Grid.Column="1" x:Name="Username" Content="Гость" HorizontalContentAlignment="Right" VerticalAlignment="Center"/>
+            <Button x:Name="UserButton" Margin="5" Click="UserButton_Click"/>
+        </StackPanel>
 
-        <Button x:Name="UserButton"
-                Grid.Column="1" 
-                Grid.Row="0"
-                HorizontalAlignment="Right"
-                Width="40"
-                Height="40" Click="UserButton_Click">
-        </Button>
-        <Label Grid.Column="1" x:Name="Username" Content="Гость" HorizontalAlignment="Right" Margin="0,0,40,0" VerticalAlignment="Center"/>
+
+
+        
         <Button x:Name="OrdersButton" Grid.Column="1" Content="Заказы" Width="60" Margin="5" HorizontalAlignment="Left" Click="OrdersButton_Click"/>
+        <Button x:Name="AddProductButton" 
+                Grid.Column="1" 
+                Content="Добавить товар" 
+                Width="110" 
+                Margin="70,5,0,5" 
+                HorizontalAlignment="Left" Click="AddProductButton_Click"/>
 
 
     </Grid>

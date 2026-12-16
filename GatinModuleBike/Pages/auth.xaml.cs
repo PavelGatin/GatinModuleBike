@@ -58,23 +58,7 @@ namespace _323gatinModuleBike.Pages
                     return;
                 }
             }
-            
         }
-
-        /*private void Register_Click(object sender, RoutedEventArgs e)
-        {
-            string login = LoginBox.Text.Trim();
-            string password = PasswordBox.Text.Trim();
-            if (string.IsNullOrEmpty(login) || string.IsNullOrEmpty(password))
-            {
-                MessageBox.Show("Заполните логин и пароль для регистрации.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            MessageBox.Show("Регистрация прошла успешно!", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
-
-            //NavigationService.Navigate(new MainPage());
-        }*/
 
         private void Guest_Click(object sender, RoutedEventArgs e)
         {

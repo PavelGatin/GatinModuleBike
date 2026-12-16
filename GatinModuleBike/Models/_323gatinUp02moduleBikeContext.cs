@@ -126,7 +126,7 @@ public partial class _323gatinUp02moduleBikeContext : DbContext
             entity.ToTable("Product");
 
             entity.Property(e => e.Id)
-                .ValueGeneratedNever()
+                .ValueGeneratedOnAdd()
                 .HasColumnName("ID");
             entity.Property(e => e.CategoryId).HasColumnName("CategoryID");
             entity.Property(e => e.Description).HasMaxLength(255);
