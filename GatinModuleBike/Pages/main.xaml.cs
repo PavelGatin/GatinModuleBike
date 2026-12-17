@@ -111,6 +111,11 @@ namespace _323gatinModuleBike.Pages
         private void ProductsGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             //addProductWindow.ShowDialog();
+            if(currentUser == null)
+            {
+                return;
+            }
+
             if (currentUser.RoleId != 3)
             {
                 MessageBox.Show("Недостаточно прав", "Редакция Товара", MessageBoxButton.OK, MessageBoxImage.Warning);
