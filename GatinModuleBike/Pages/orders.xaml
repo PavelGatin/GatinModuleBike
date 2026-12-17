@@ -103,7 +103,7 @@
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
 
             <Image Source="/Pictures/icon.png" Margin="5"/>
-            <TextBlock Text="Магазин Велосипедов" VerticalAlignment="Center" Margin="10"/>
+            <TextBlock Text="ООО «ВелосипедДрайв»" VerticalAlignment="Center" Margin="10"/>
             <TextBlock Text="Страница заказов" VerticalAlignment="Center" Margin="10"/>
             <Button x:Name="AddButton" Content="Добавить" Margin="5" HorizontalAlignment="Right" Click="AddButton_Click"/>
             <Button x:Name="EditButton" Content="Редактировать" Margin="5" HorizontalAlignment="Right" Click="EditButton_Click"/>
