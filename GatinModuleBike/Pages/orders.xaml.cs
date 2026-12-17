@@ -44,8 +44,8 @@ namespace GatinModuleBike.Pages
 
             if (currentUser.RoleId == 2)
             {
-                AddButton.Visibility = Visibility.Hidden;
-                EditButton.Visibility = Visibility.Hidden;
+                AddButton.Visibility = Visibility.Collapsed;
+                EditButton.Visibility = Visibility.Collapsed;
             }
             else if(currentUser.RoleId == 3)
             {

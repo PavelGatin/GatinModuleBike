@@ -31,7 +31,7 @@ namespace GatinModuleBike.Windows
             if (order == null)
             {
                 Title = "Создание заказа";
-                DeleteButton.Visibility = Visibility.Hidden;
+                DeleteButton.Visibility = Visibility.Collapsed;
                 CurrentOrder = new Order
                 {
                     OrderDate = DateTime.Today,

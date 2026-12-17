@@ -33,8 +33,8 @@ namespace _323gatinModuleBike.Pages
             db = new _323gatinUp02moduleBikeContext();
             currentUser = user;
 
-            OrdersButton.Visibility = Visibility.Hidden;
-            AddProductButton.Visibility = Visibility.Hidden;
+            OrdersButton.Visibility = Visibility.Collapsed;
+            AddProductButton.Visibility = Visibility.Collapsed;
 
             if (user != null)
             {

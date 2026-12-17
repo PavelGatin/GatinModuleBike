@@ -35,8 +35,8 @@ namespace GatinModuleBike.Windows
             if (product == null)
             {
                 Title = "Добавление товара";
-                DeleteButton.Visibility = Visibility.Hidden;
-                IdRead.Visibility = Visibility.Hidden;
+                DeleteButton.Visibility = Visibility.Collapsed;
+                IdRead.Visibility = Visibility.Collapsed;
                 isEditing = false;
                 CurrentProduct = new Product();
             }

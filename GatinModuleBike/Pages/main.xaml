@@ -206,6 +206,9 @@
         </StackPanel>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="0" Grid.Column="1">
+            <Image Source="/Pictures/icon.png" Margin="5"/>
+            <TextBlock Text="Магазин Велосипедов" VerticalAlignment="Center" Margin="10"/>
+            <TextBlock Text="Главная страница" VerticalAlignment="Center" Margin="10"/>
             <Label Grid.Column="1" x:Name="Username" Content="Гость" HorizontalContentAlignment="Right" VerticalAlignment="Center"/>
             <Button x:Name="UserButton" Margin="5" Click="UserButton_Click"/>
         </StackPanel>
