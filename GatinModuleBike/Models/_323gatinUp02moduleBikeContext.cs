@@ -43,7 +43,7 @@ public partial class _323gatinUp02moduleBikeContext : DbContext
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
         => optionsBuilder.UseSqlServer("Server=bd-kip.fa.ru;Database=323GatinUP02ModuleBike;User Id=sa;Password=1qaz!QAZ;TrustServerCertificate=True;");*/
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    => optionsBuilder.UseSqlServer("Server=DESKTOP-24SO3HH;Database=323GatinUP02ModuleBike;Trusted_Connection=True;TrustServerCertificate=True;");
+    => optionsBuilder.UseSqlServer("Server=bd-kip.fa.ru;Database=323GatinUP02ModuleBike;User Id=sa;Password=1qaz!QAZ;TrustServerCertificate=True;");
 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
