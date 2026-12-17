@@ -203,6 +203,8 @@
                 <ComboBoxItem Content="12-18%"/>
                 <ComboBoxItem Content="19% и более"/>
             </ComboBox>
+            <Button x:Name="OrdersButton" Content="Заказы" Margin="2,5,2,0" Click="OrdersButton_Click"/>
+            <Button x:Name="AddProductButton" Content="Добавить товар" Margin="2,5,2,0" Click="AddProductButton_Click"/>
         </StackPanel>
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="0" Grid.Column="1">
@@ -212,18 +214,5 @@
             <Label Grid.Column="1" x:Name="Username" Content="Гость" HorizontalContentAlignment="Right" VerticalAlignment="Center"/>
             <Button x:Name="UserButton" Margin="5" Click="UserButton_Click"/>
         </StackPanel>
-
-
-
-        
-        <Button x:Name="OrdersButton" Grid.Column="1" Content="Заказы" Width="60" Margin="5" HorizontalAlignment="Left" Click="OrdersButton_Click"/>
-        <Button x:Name="AddProductButton" 
-                Grid.Column="1" 
-                Content="Добавить товар" 
-                Width="110" 
-                Margin="70,5,0,5" 
-                HorizontalAlignment="Left" Click="AddProductButton_Click"/>
-
-
     </Grid>
 </Page>
